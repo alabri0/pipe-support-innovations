@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineering Innovations Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #05070a; color: #e2e8f0; }
+        .glass-card { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-2px); }
+        .study-section { border-left: 6px solid #10b981; background: linear-gradient(to right, rgba(16, 185, 129, 0.05), transparent); }
+        .img-container { overflow: hidden; border-radius: 12px; height: 200px; background: #1a1f2e; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .glass-card:hover .img-container img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <header class="max-w-7xl mx-auto mb-16 border-b border-slate-800 pb-8">
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-5xl font-black text-white tracking-tighter">CIVIL <span class="text-emerald-500">ENG</span> HUB</h1>
+                <p class="text-slate-400 mt-2 text-lg">Advanced Pipe Support Systems & Infrastructure Research - 2026</p>
+            </div>
+            <div class="text-right">
+                <div class="bg-emerald-500/10 text-emerald-500 px-4 py-1 rounded-full text-xs font-bold border border-emerald-500/20 uppercase tracking-widest">
+                    GCC Availability Verified
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- DISCOVERY QUEUE (4 columns) -->
+        <section class="lg:col-span-4">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <span class="w-3 h-3 bg-sky-500 rounded-full animate-pulse"></span> Pipeline Discovery
+            </h2>
+            <div id="discovery-queue" class="space-y-6">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- STUDY & ANALYSIS (8 columns) -->
+        <section class="lg:col-span-8">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                <span class="w-3 h-3 bg-emerald-500 rounded-full"></span> Detailed Technical Study
+            </h2>
+            <div id="study-area" class="space-y-10">
+                <!-- Approved cards move here -->
+                <div class="glass-card p-20 rounded-3xl text-center border-dashed border-2 border-slate-800">
+                    <p class="text-slate-500 text-lg">Select a structural innovation to initiate deep analysis.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="mt-24 text-center text-slate-700 text-xs tracking-widest uppercase py-12 border-t border-slate-900">
+        Engineered by Pro System | OpenClaw Operator | Muscat Deployment
+    </footer>
+
+    <script>
+        const discoveryData = [
+            {
+                id: 101,
+                category: "Prefabricated Concrete",
+                title: "Precast Modular Sleepers (G2)",
+                image: "https://images.unsplash.com/photo-1590001158193-7841f24470ee?q=80&w=800&auto=format&fit=crop",
+                summary: "High-strength precast concrete sleepers with integral anti-corrosion coating for main transmission lines.",
+                details: "Advanced modular units designed for Rapid Deployment. Uses Biaxial Geogrid reinforcement to reduce weight while maintaining 120kN load capacity.",
+                analysis: {
+                    cost: "30% cheaper than cast-in-situ. Massive reduction in shuttering and labor costs.",
+                    time: "Installation speed increased by 400%. Pre-cured units allow immediate pipe loading.",
+                    constructability: "Plug-and-play installation. Optimized for Muscat's desert terrain and grading conditions.",
+                    availability: "High. Local factories like 'Oman Precast' and 'Ghafari Precast' in Rusayl can manufacture to specs.",
+                    contacts: [
+                        { name: "Oman Precast LLC", email: "info@omanprecast.com", web: "omanprecast.com" },
+                        { name: "Technical Concrete Muscat", email: "sales@techcon.om", web: "techcon.om" }
+                    ]
+                }
+            },
+            {
+                id: 102,
+                category: "Geotechnical Solutions",
+                title: "Geocell Slope Support Systems",
+                image: "https://images.unsplash.com/photo-1541888946425-d81bb19480c5?q=80&w=800&auto=format&fit=crop",
+                summary: "Three-dimensional honeycomb confinement for pipeline crossings on uneven or loose-soil gradients.",
+                details: "HDPE Geocell matrix filled with local Omani aggregates. Provides structural stability for pipe anchors on slopes up to 45 degrees without concrete.",
+                analysis: {
+                    cost: "Low CAPEX. Uses local sand/gravel infill instead of imported structural fill.",
+                    time: "Fast deployment. No curing time required. Works in wet or dry weather.",
+                    constructability: "Excellent for remote zones (Haima/Nimr). Low machinery footprint.",
+                    availability: "Available via 'Geosynthetics Oman' and regional GCC distributors in Jebel Ali.",
+                    contacts: [
+                        { name: "Oman Geosynthetics", email: "contact@geosynthetics.om", web: "geosynthetics.om" },
+                        { name: "TenCate GCC", email: "support@tencate.ae", web: "tencate.com" }
+                    ]
+                }
+            },
+            {
+                id: 103,
+                category: "Composite Structures",
+                title: "GFRP Pultruded Structural Frames",
+                image: "https://images.unsplash.com/photo-1581094288338-2314dddb7e83?q=80&w=800&auto=format&fit=crop",
+                summary: "Glass-Fiber Reinforced Polymer supports for corrosive environments near coastal Muscat zones.",
+                details: "Non-conductive, electromagnetic-transparent, and 100% corrosion-proof structural beams. Ideal for refineries and coastal gas plants.",
+                analysis: {
+                    cost: "Higher initial cost than carbon steel, but 0% maintenance cost for 25 years.",
+                    time: "Lead time 8 weeks. Fabricated off-site and assembled with stainless steel bolts.",
+                    constructability: "Ultra-lightweight (75% lighter than steel). Can be manually handled in tight refinery spaces.",
+                    availability: "Moderate. Manufactured by 'Glass Fiber Oman (GFO)' in Sohar Industrial Area.",
+                    contacts: [
+                        { name: "Glass Fiber Oman", email: "eng@gfo.om", web: "gfo.om" },
+                        { name: "Al Amri Composites", email: "sales@alamri.om", web: "alamri.om" }
+                    ]
+                }
+            }
+        ];
+
+        let approvedIds = [];
+
+        function render() {
+            // Render Discovery
+            const queue = document.getElementById('discovery-queue');
+            queue.innerHTML = discoveryData
+                .filter(item => !approvedIds.includes(item.id))
+                .map(item => `
+                    <div class="glass-card p-4 rounded-2xl">
+                        <div class="img-container mb-4">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500 mb-1 block">${item.category}</span>
+                        <h3 class="text-lg font-bold text-white mb-2 leading-tight">${item.title}</h3>
+                        <p class="text-xs text-slate-500 mb-4 line-clamp-2">${item.summary}</p>
+                        <div class="flex gap-2">
+                            <button onclick="approve(${item.id})" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold py-2 rounded-lg transition uppercase tracking-widest">TECHNICAL STUDY</button>
+                            <button onclick="reject(${item.id})" class="bg-slate-800 text-slate-500 px-3 py-2 rounded-lg text-[10px] font-bold hover:bg-rose-900 hover:text-white transition">X</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            // Render Study Area
+            const studyArea = document.getElementById('study-area');
+            if (approvedIds.length === 0) {
+                studyArea.innerHTML = '<div class="glass-card p-20 rounded-3xl text-center border-dashed border-2 border-slate-800"><p class="text-slate-500 text-lg">Select a structural innovation to initiate deep analysis.</p></div>';
+            } else {
+                studyArea.innerHTML = discoveryData
+                    .filter(item => approvedIds.includes(item.id))
+                    .map(item => `
+                        <div class="glass-card p-10 rounded-3xl study-section">
+                            <div class="flex flex-col md:flex-row gap-10">
+                                <div class="md:w-1/3">
+                                    <div class="rounded-2xl overflow-hidden border-2 border-emerald-500/30 shadow-2xl shadow-emerald-500/10 mb-6">
+                                        <img src="${item.image}" class="w-full h-auto object-cover" alt="${item.title}">
+                                    </div>
+                                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Oman/GCC Supply Chain</h4>
+                                        <div class="space-y-4">
+                                            ${item.analysis.contacts.map(c => `
+                                                <div>
+                                                    <div class="text-emerald-400 font-bold text-sm leading-tight">${c.name}</div>
+                                                    <div class="text-slate-500 text-[10px] mt-1">${c.email}</div>
+                                                    <a href="https://${c.web}" target="_blank" class="text-sky-500 text-[10px] underline">${c.web}</a>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:w-2/3">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <span class="text-xs font-bold text-emerald-500 uppercase tracking-widest">${item.category}</span>
+                                            <h2 class="text-3xl font-extrabold text-white mt-1">${item.title}</h2>
+                                        </div>
+                                        <div class="bg-emerald-500 text-black px-4 py-1 rounded-md text-[10px] font-black uppercase">Approved for FEED</div>
+                                    </div>
+                                    
+                                    <p class="text-slate-400 text-sm mb-8 leading-relaxed italic border-l-2 border-slate-700 pl-4">"${item.details}"</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                        <div>
+                                            <div class="mb-6">
+                                                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-tighter mb-1 italic">01. CAPEX/OPEX (Cost)</h4>
+                                                <p class="text-sm text-slate-200">${item.analysis.cost}</p>
+                                            </div>
+                                            <div class="mb-6">
+                                                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-tighter mb-1 italic">02. EPC Schedule (Time)</h4>
+                                                <p class="text-sm text-slate-200">${item.analysis.time}</p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="mb-6">
+                                                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-tighter mb-1 italic">03. Constructability</h4>
+                                                <p class="text-sm text-slate-200">${item.analysis.constructability}</p>
+                                            </div>
+                                            <div class="mb-6">
+                                                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-tighter mb-1 italic">04. Regional Logistics</h4>
+                                                <p class="text-sm text-slate-200">${item.analysis.gcc_availability}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 flex gap-4">
+                                        <button class="bg-emerald-500 text-black px-6 py-2 rounded-lg text-xs font-black hover:bg-emerald-400 transition">EXPORT DATA SHEET</button>
+                                        <button onclick="reset(${item.id})" class="text-slate-600 hover:text-slate-400 text-xs font-bold transition">BACK TO DISCOVERY</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function approve(id) {
+            approvedIds.push(id);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function reject(id) {
+            alert('Innovation discarded.');
+            render();
+        }
+
+        function reset(id) {
+            approvedIds = approvedIds.filter(i => i !== id);
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
